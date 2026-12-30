@@ -60,11 +60,24 @@ void serviceAudioPlayer();
 void setupAudioTimer();
 
 void setup() {
+    Serial.begin(115200);
     setupAudioTimer(); //Timer2 audio sampling; Timer1 remains untouched
 }
 
 void loop() {
-  
+      volatile char melody[33] = "BBBBBBBCACA";
+      int length = 0;
+      for (size_t i = 0; i < sizeof(melody); ++i) {
+        audioIncoming[i] = melody[i];
+        length = i;
+        if (melody[i] == '\0') break;
+      }
+      audioIncoming[10] = '\0';
+      audioIncomingLength = length;
+      audioStartPending = true;
+      delay(2000);
+      Serial.print("playing....");
+      Serial.println(millis());
 }
 
 
@@ -355,3 +368,4 @@ void serviceAudioPlayer() {
   audioStepScheduled = false;
   setAudioFrequencies(0, 0, 0);
 }
+
